@@ -41,7 +41,8 @@ The core stays neutral, so other initiatives, authorities or sector bodies can w
 | [ACTI-X AI Act](profiles/ai-act/)        | AI Act, Article 50 and Article 4 | draft 0.1 |
 | CRA vulnerability and incident reporting | Cyber Resilience Act, Article 14 | proposed  |
 
-The CRA profile would record the staged reports of Article 14, with each actively exploited vulnerability as a case, so that the Cyber Threat Map can show where its reporting obligations stand.
+The CRA profile would record the staged reports of Article 14, which applies from 11 September 2026: each actively exploited vulnerability in a product the organisation manufactures is a case, with its early warning, notification and final report.
+Where its reporting obligations stand would be shown internally, and only in aggregate on the public Cyber Threat Map, so as not to undermine coordinated vulnerability disclosure.
 
 ## Decision lineage
 
