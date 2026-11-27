@@ -26,7 +26,10 @@ The tools then show the law's names and citations from the catalog, and know no 
 
 ## Scoping
 
-Before anything is assessed, the organisation decides, for each AI system, which of the four functions of Article 50 it performs.
+Before anything is assessed, the organisation decides, for each AI system, whether the AI Act applies to it yet, and which of the four functions of Article 50 it performs.
+
+The first question is Article 2(8): the Regulation does not apply to research, testing or development before an AI system is placed on the market or put into service, though testing in real-world conditions is covered.
+A system in that phase is recorded as such, and is scoped again when it is placed on the market or put into service.
 
 | Paragraph | Question                                                                       | Role     |
 | --------- | ------------------------------------------------------------------------------ | -------- |
@@ -39,7 +42,7 @@ The profile records the decision, not just its outcome: a `control_assessment` c
 Each is met by an `assess` action, `ocl.action.result` = `applies` or `not_applicable`, with its actor and the question, answer and reasoning as evidence.
 The decision may be taken by a person or by a tool; either way it is recorded, with who or what took it.
 A paragraph that applies is then assessed; one that does not is shown as assessed not applicable, with who decided it and why.
-Article 4 applies to every AI system and needs no scoping.
+Article 4 applies to every AI system the organisation provides or deploys, and needs no scoping by function.
 
 ## Obligations
 
@@ -57,8 +60,11 @@ Every criterion's objective names its article, as `Art. 50(1) Timing`.
 Every obligation carries `ocl.law.id` `eu-ai-act`, its article and paragraph, `ocl.law.version` `2026-07-27`, `ocl.party.role`, and `ocl.law.supports` = `std:acti-x-ai-act#<key>`.
 `50.1` also carries `ocl.law.citation` `50(1), 50(5)`, since 50(5) sets when and how the information is given.
 Article 4 falls on providers and deployers alike: each records it with its own role.
+For 50(2), 50(4) and 50(5), adherence to the Commission's Code of Practice on transparency of AI-generated content, published on 10 June 2026 and confirmed by the Commission and the AI Board as an adequate voluntary tool, is evidence in its own right; labels may use the EU icons it introduces.
+An organisation that complies by other means records the evidence that its measures are adequate.
 A criterion whose subject the system does not produce, deep fake disclosure for a system that publishes no deep fakes, is not determined: the system's scoping records why.
 
+Article 50 applies from 2 August 2026 and Article 4 from 2 February 2025, as the catalog records.
 A system placed on the market before 2 August 2026 that falls under 50(2) records `ocl.law.applies_from` = `2026-12-02T00:00:00Z`, as Article 111(4) gives it until then.
 The record's value wins over the catalog's, and before that date a tool shows the obligation as readiness.
 
@@ -76,13 +82,16 @@ A `weakness_identified` trigger links to the `determine` that found the weakness
 
 ## Grades
 
-| Grade                                            | `ocl.assessment.finding` | `ocl.assessment.finding_basis` |
-| ------------------------------------------------ | ------------------------ | ------------------------------ |
-| C                                                | `satisfied`              |                                |
-| MD, minor deviation                              | `other_than_satisfied`   | `minor_deviation`              |
-| NC, the requirement is not met                   | `other_than_satisfied`   | `deficiency`                   |
-| a criterion with no grading, or no threshold set | `other_than_satisfied`   | `parameter_undefined`          |
+| Grade                                        | `ocl.assessment.finding` | `ocl.assessment.finding_basis` |
+| -------------------------------------------- | ------------------------ | ------------------------------ |
+| C                                            | `satisfied`              |                                |
+| MD, minor deviation                          | `other_than_satisfied`   | `minor_deviation`              |
+| NC, the requirement is not met               | `other_than_satisfied`   | `deficiency`                   |
+| not judged: no test or record to judge it by | `other_than_satisfied`   | `insufficient_information`     |
+| not judged: its threshold has no value       | `other_than_satisfied`   | `parameter_undefined`          |
 
+`minor_deviation` is a basis the profile defines; OCL lets a profile add one.
+The grade is the assessor's: a test result or a metric is evidence for it, not the grade itself.
 `ocl.assessment.method` says how: `examine`, `interview`, `test`.
 A finding is not a state: the obligation to assess is met when the assessment is done by its due, whatever it found.
 A tool never turns the grades into a verdict or a score.
@@ -90,6 +99,7 @@ A tool never turns the grades into a verdict or a score.
 ## Parameters
 
 The thresholds the organisation sets are parameters of the obligation to assess.
+They are the organisation's targets, not the law's: Article 4 in particular asks for measures, not for any level of AI literacy.
 
 | Key    | `ocl.obligation.parameter`        | Example `ocl.obligation.parameter_value` |
 | ------ | --------------------------------- | ---------------------------------------- |
@@ -101,6 +111,7 @@ A criterion that depends on a parameter with no value is graded `parameter_undef
 ## Deadlines
 
 The law sets no deadline for these assessments; the profile proposes these, cited in `ocl.obligation.due_basis`.
+They are drafts, to be agreed before an organisation relies on them.
 An organisation may set its own instead, under `org:<its id>#<rule>`, and the tools count it apart from the profile's.
 
 | `ocl.obligation.due_basis`           | Rule (proposed)                                                                           | Recurrence |
@@ -109,12 +120,13 @@ An organisation may set its own instead, under `org:<its id>#<rule>`, and the to
 | `std:acti-x-ai-act#assessment`       | assess each obligation within 30 days of the scheduled start                              | `P1Y`      |
 | `std:acti-x-ai-act#remediation-nc`   | remediate an NC within 30 days of the finding                                             |            |
 | `std:acti-x-ai-act#nc-continued-use` | after an NC, decide within 2 days whether the system stays in use until the gap is closed |            |
-| `std:acti-x-ai-act#remediation-md`   | remediate an MD, or an ungraded finding, within 60 days                                   |            |
+| `std:acti-x-ai-act#remediation-md`   | remediate an MD, or a criterion not judged, within 60 days                                |            |
 | `std:acti-x-ai-act#reassessment`     | assess again within 10 days of the remediation's due                                      |            |
 | `std:acti-x-ai-act#monitoring`       | review the monitoring and update the record within 14 days                                | `P3M`      |
 | `std:acti-x-ai-act#change`           | assess the affected obligations again within 30 days of a change                          |            |
 
 Every remediation names its owner in `ocl.obligation.owner`, a team or a pseudonymous id.
+Keeping a system in use while an NC is open is an accepted risk: an `attest` action, `ocl.action.result` = `risk_accepted`, by the person who accepts it, with the interim measure as evidence.
 Where the law sets the date, as Article 111(4) does, the due is the law's and carries no `due_basis`.
 
 ## Exemptions
@@ -139,6 +151,13 @@ The profile carries each metric twice: in a metrics report named as evidence, by
 The attributes let a tool chart a metric across assessments; the report remains the evidence.
 OCL receivers keep attributes they do not define, so the records stay valid OCL.
 
+## Organisations and personal data
+
+Each provider or deployer records its own obligations, under its own `ocl.organization.id`; one organisation never records actions in another's case.
+Actors are pseudonymous ids, which remain personal data: the organisation that resolves them keeps the key.
+Training and assessment results reach the records as aggregates (coverage, average score), never per person.
+Evidence documents are referenced by URI and digest; who may open them, and for how long they are kept, is the organisation's to set.
+
 ## Continuous improvement
 
 | Step               | Recorded as                                                          |
@@ -150,7 +169,7 @@ OCL receivers keep attributes they do not define, so the records stay valid OCL.
 
 ## Open items
 
-- `Art. 50(1) Accessibility` and `Art. 50(2) Robustness` have no grading yet: their findings are `parameter_undefined` until the profile defines one.
+- `Art. 50(1) Accessibility` and `Art. 50(2) Robustness` have no C/MD/NC grading yet; until the profile defines one, the assessor grades them by judgement, with method and evidence.
 - The deadlines are proposals.
 - The `actix.metric.*` attributes are a draft extension of OCL.
 

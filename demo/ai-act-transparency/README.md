@@ -7,6 +7,7 @@ Each scoping decision, assessment, finding, remediation and review becomes an Op
 A compliance viewer such as Permguard Admin shows them in Open Governance > Open Compliance Lineage: the cases of each module, the state of each obligation, what is due and what is late.
 What the scenario says of the modules, their functions, scoping decisions, findings and metrics, is illustrative: it shows what the records look like, and is not an assessment of the real modules.
 Every evidence document the app serves says so, with `"illustrative": true`.
+The records are not legal advice, not an audit and not an attestation of compliance: they show what was recorded, against the deadlines recorded.
 The articles are those of the consolidated text of the AI Act of 27 July 2026.
 
 ## What it records
@@ -22,15 +23,15 @@ A viewer never shows "compliant" or a score: it shows what was found, what is be
 
 Every record is dated relative to the moment the app starts, so the cases always show the same states.
 
-| Module                                        | Obligation | Role     | What happens                                                                                                                          | Shown                  |
-| --------------------------------------------- | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| All four modules                              | scoping    | both     | Who decided which paragraph of Article 50 applies, and why: 4 apply, 12 do not; 50(3) applies to none                                 | closed                 |
-| Incident investigation assistant              | 50(1)      | provider | Disclosure C, disclosure rate 99.6%; Timing C; Accessibility not gradable yet, remediation due in 30 days. Quarterly review, recorded | one case open          |
-| Incident investigation assistant              | 50(2)      | provider | Assumed on the market before 2 August 2026: applies from 2 December 2026. Assessment just started                                     | readiness              |
-| Public cyber threat map                       | 50(2)      | provider | The RSS feed carries no mark, MD, fixed and assessed again. Robustness never tested: remediation overdue                              | one obligation overdue |
-| Public cyber threat map                       | 50(4)      | deployer | Public-interest text MD, 12 of 40 summaries without disclosure or review record; remediated, assessed again. Then a new model         | one case open          |
-| Bot detection, authorization (policy as code) | scoping    |          | No paragraph of Article 50 applies: the reasoning is recorded                                                                         | closed                 |
-| AI literacy programme                         | 4          | provider | Literacy measures C; Context fit NC, no training on the investigation assistant; it stays in use under review by a senior analyst     | one case open          |
+| Module                                        | Obligation | Role     | What happens                                                                                                                                                                     | Shown                  |
+| --------------------------------------------- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| All four modules                              | scoping    | both     | Who decided which paragraph of Article 50 applies, and why: 4 apply, 12 do not; 50(3) applies to none                                                                            | closed                 |
+| Incident investigation assistant              | 50(1)      | provider | Disclosure C, disclosure rate 99.6%; Timing C; Accessibility not judged, no test with users who have accessibility needs: remediation due in 30 days. Quarterly review, recorded | one case open          |
+| Incident investigation assistant              | 50(2)      | provider | Assumed on the market before 2 August 2026: applies from 2 December 2026. Assessment just started                                                                                | readiness              |
+| Public cyber threat map                       | 50(2)      | provider | The RSS feed carries no mark, MD, fixed and assessed again. Robustness never tested: remediation overdue                                                                         | one obligation overdue |
+| Public cyber threat map                       | 50(4)      | deployer | Public-interest text MD, 12 of 40 summaries without disclosure or review record; remediated, assessed again. Then a new model                                                    | one case open          |
+| Bot detection, authorization (policy as code) | scoping    |          | No paragraph of Article 50 applies: the reasoning is recorded                                                                                                                    | closed                 |
+| AI literacy programme                         | 4          | provider | Literacy measures C; Context fit NC, no training on the investigation assistant; it stays in use, the risk accepted with an interim measure                                      | one case open          |
 
 The scoping of the cyber threat map records why 50(1) does not apply to it: visitors browse, they do not interact with an AI system.
 The map still says which content is AI-generated, under 50(4).
@@ -42,11 +43,11 @@ The map still says which content is AI-generated, under 50(4).
 | Scoping: which functions, which role                               | four modules, 16 decisions with actor and reasoning                                                                                         |
 | Criteria of 50(1), 50(2), 50(4) and 4                              | all of them but deep fake disclosure, one `determine` each, with method and evidence                                                        |
 | C, MD, NC                                                          | C on 5 criteria, MD on machine-readable marking and public-interest text, NC on context fit                                                 |
-| Criteria with no grading yet                                       | accessibility and robustness, as `parameter_undefined`                                                                                      |
+| Criteria that could not be judged                                  | accessibility and robustness, no test done: `insufficient_information`                                                                      |
 | Evidence                                                           | notice, usability test records, marking specification, detection tests, disclosure records, programme, training records, assessment results |
 | Metrics                                                            | AI disclosure rate, marking detection rate, disclosure rate, training coverage, average assessment score                                    |
 | Remediation: gap, corrective action, owner, deadline, new evidence | five `weakness_identified` cases; two remediated and closed, two open, one overdue                                                          |
-| After an NC: can the system safely remain in use                   | the decision on the incident investigation assistant, with its interim measure                                                              |
+| After an NC: can the system safely remain in use                   | the risk accepted for the incident investigation assistant (`attest`, `risk_accepted`), with its interim measure                            |
 | Assessment again after remediation                                 | machine-readable marking and public-interest text, assessed again and found C                                                               |
 | Continuous improvement: monitor, review, update the record         | the quarterly review of the investigation assistant, with the new version of its compliance record                                          |
 | Continuous improvement: detect changes                             | the threat map's new summarisation model, which calls for assessing 50(4) again                                                             |

@@ -14,8 +14,9 @@ Admin reads in Open Governance > Open Compliance Lineage:
   of Article 50, `applies` or `not_applicable`, with who decided and why;
 - the assessment of an obligation is a `control_assessment` case, with one obligation to assess and
   one `determine` action per criterion: C is `satisfied`, MD and NC are `other_than_satisfied`, told
-  apart by their basis, `minor_deviation` or `deficiency`; a criterion with no grading, or whose
-  threshold nobody set, is `parameter_undefined`;
+  apart by their basis, `minor_deviation` (a basis the profile defines) or `deficiency`; a
+  criterion that could not be judged, for want of a test or a record, is `insufficient_information`,
+  and one whose threshold nobody set is `parameter_undefined`;
 - the thresholds left to the organisation are parameters of the obligation;
 - a finding other than satisfied opens a `weakness_identified` case, linked to the finding with
   `caused_by`: an obligation to remediate, an obligation to assess again, and the close;
@@ -293,12 +294,12 @@ class Recorder:
 
 
 # The profile's grades other than C, as the basis of an `other_than_satisfied` finding, and as a
-# person reads them. `parameter_undefined` is OCL's own: the criterion has no grading, or depends on a
-# threshold the organisation has not set.
+# person reads them. `minor_deviation` is a basis the profile defines; `insufficient_information` is
+# OCL's own: the criterion could not be judged, for want of a test or a record.
 GRADES = {
     "MD": ("minor_deviation", "MD finding"),
     "NC": ("deficiency", "NC finding"),
-    "UNDEFINED": ("parameter_undefined", "Ungraded finding"),
+    "INSUFFICIENT": ("insufficient_information", "Insufficient information"),
 }
 
 # Who acts: pseudonymous ids the organisation can resolve, never names.
@@ -361,7 +362,7 @@ class Scenario:
         case = self.r.trigger("control_assessment", subject, self.day(start), self.day(start), name=f"Article {row.citation} assessment")
         self.r.obligation(
             case, self.day(start) + 60, row.ident, row.name, "determine", row.law, row.role, self.day(due),
-            **{"ocl.obligation.due_basis": f"{PROFILE}#assessment", "ocl.obligation.recurrence": "P1Y"} | more,
+            **{"ocl.obligation.due_basis": f"{PROFILE}#assessment", "ocl.obligation.recurrence": "P1Y", "ocl.obligation.anchor": "scheduled_start"} | more,
         )
         return case
 
@@ -411,7 +412,7 @@ class Scenario:
             },
             THREAT_MAP: {
                 "1": (False, "Visitors browse the map and read its summaries; they do not interact with an AI system. "
-                             "The map still says which content is AI-generated, under 50(4)."),
+                             "The map shows an AI notice anyway, as a design choice, and labels its AI-generated summaries under 50(4)."),
                 "2": (True, "It generates the threat summaries it publishes: synthetic text."),
                 "3": (False, "It does not process biometric data."),
                 "4": (True, "Its AI-generated summaries are published to inform the public on cyber threats, a matter of public interest. It publishes no deep fakes."),
@@ -434,7 +435,7 @@ class Scenario:
             for paragraph, (row, role, question) in questions.items():
                 ident = f"ai-act-50-{paragraph}-scope"
                 self.r.obligation(case, self.day(-65) + 60, ident, f"Determine whether Article 50({paragraph}) applies", "assess", provision("50", paragraph, row), role,
-                                  self.day(-51), **{"ocl.obligation.due_basis": f"{PROFILE}#scoping"})
+                                  self.day(-51), **{"ocl.obligation.due_basis": f"{PROFILE}#scoping", "ocl.obligation.anchor": "scheduled_start"})
                 applies, reasoning = answer[paragraph]
                 record = {"kind": "scoping_decision", "module": subject[1], "question": question, "answer": "yes" if applies else "no", "reasoning": reasoning}
                 self.r.action(case, self.day(-62), ident, "assess", ASSESSOR,
@@ -454,14 +455,14 @@ class Scenario:
         self.r.determine(case, self.day(-30), row.ident, row.criteria["b"], "C", ["examine", "test"],
                          evidence("investigation/disclosure-notice-v3", {"kind": "notice", "text": "You are working with an AI assistant. Check its findings before acting on them.",
                                                                          "shown": "before the first answer, in the console header and in the first message"}), ASSESSOR)
-        # The profile gives the Accessibility criterion no C/MD/NC grading yet: the finding cannot be
-        # graded, and says so.
-        weak = self.r.determine(case, self.day(-30), row.ident, row.criteria["c"], "UNDEFINED", ["examine"],
+        # No test with users who have accessibility needs was done: the criterion cannot be judged.
+        # (The profile does not grade Accessibility yet: an open item of the profile, not of the module.)
+        weak = self.r.determine(case, self.day(-30), row.ident, row.criteria["c"], "INSUFFICIENT", ["examine"],
                                 evidence("investigation/usability-test-records", {"kind": "usability_test_records", "sessions": 24, "sessions_with_accessibility_needs": 0,
-                                                                                  "finding": "The notice was seen and understood in 24 of 24 sessions, none with users who have accessibility needs; no accessibility conformance report. The profile gives this criterion no grading yet."}), ASSESSOR)
+                                                                                  "finding": "The notice was seen and understood in 24 of 24 sessions, none with users who have accessibility needs; no accessibility conformance report: the criterion cannot be judged yet."}), ASSESSOR)
         self.r.close(case, self.day(-28), ASSESSOR[0])
         # Remediate within the normal planning cycle, 60 days by the profile. Still open.
-        weakness = self.weakness(INVESTIGATION, row, "c", "UNDEFINED", weak, found=-30, due=self.day(30), due_basis=f"{PROFILE}#remediation-md", owner="ux-team")
+        weakness = self.weakness(INVESTIGATION, row, "c", "INSUFFICIENT", weak, found=-30, due=self.day(30), due_basis=f"{PROFILE}#remediation-md", owner="ux-team")
         self.reassessment(weakness, row, "c", at=-30, due=self.day(40))
         # C feeds continuous improvement: the quarterly review of the monitoring,
         # then the new version of the compliance record, with what caused it and who approved it.
@@ -502,9 +503,9 @@ class Scenario:
                                         [{"metric": "marking_detection_rate", "value": 0.97, "threshold": 0.95, "numerator": 970, "denominator": 1_000,
                                           "definition": "marked summaries the detector recognised as AI-generated / marked summaries tested"}],
                                         "Web page and JSON feed only: the RSS feed carries no mark yet."), ASSESSOR)
-        # Robustness has no C/MD/NC grading in the profile yet, and no edit test was defined.
-        undefined = self.r.determine(case, self.day(-25), row.ident, row.criteria["c"], "UNDEFINED", ["examine"],
-                                     evidence("threat-map/robustness-review", {"kind": "review", "finding": "No test of the marks against copying, re-publishing or scraping; the profile gives this criterion no grading yet."}), ASSESSOR)
+        # No test of the marks against common edits was done: the criterion cannot be judged.
+        undefined = self.r.determine(case, self.day(-25), row.ident, row.criteria["c"], "INSUFFICIENT", ["examine"],
+                                     evidence("threat-map/robustness-review", {"kind": "review", "finding": "No test of the marks against copying, re-publishing or scraping; the criterion cannot be judged yet."}), ASSESSOR)
         self.r.close(case, self.day(-24), ASSESSOR[0])
         fix = self.weakness(THREAT_MAP, row, "a", "MD", md, found=-25, due=self.day(35), due_basis=f"{PROFILE}#remediation-md", owner="threat-map-team")
         self.reassessment(fix, row, "a", at=-25, due=self.day(45))
@@ -517,8 +518,8 @@ class Scenario:
                                         "Same test set as the baseline, with 500 RSS items added."), ASSESSOR)
         self.r.close(fix, self.day(-1), ASSESSOR[0])
         # The organisation's own rule gives 21 days for an ungraded finding on a public channel. Not done: overdue.
-        robust = self.weakness(THREAT_MAP, row, "c", "UNDEFINED", undefined, found=-25, due=self.day(-4), due_basis=f"org:{ORGANIZATION}#public-channel-21d", owner="threat-map-team")
-        self.reassessment(robust, row, "c", at=-25, due=self.day(10))
+        robust = self.weakness(THREAT_MAP, row, "c", "INSUFFICIENT", undefined, found=-25, due=self.day(-4), due_basis=f"org:{ORGANIZATION}#public-channel-21d", owner="threat-map-team")
+        self.reassessment(robust, row, "c", at=-25, due=self.day(6))
 
     def public_interest_text(self) -> None:
         """Art. 50(4), on the public cyber threat map: AI-generated summaries without editorial
@@ -569,12 +570,12 @@ class Scenario:
         self.r.close(case, self.day(-13), ASSESSOR[0])
         fix = self.weakness(LITERACY, row, "b", "NC", nc, found=-14, due=self.day(16), due_basis=f"{PROFILE}#remediation-nc", owner="training-team")
         self.reassessment(fix, row, "b", at=-14, due=self.day(26))
-        # An NC is urgent: the profile asks whether the system can safely stay in use until the gap is
-        # closed. Decided in a day, with an interim measure.
+        # An NC is urgent: whether the system can safely stay in use until the gap is closed is a
+        # decision someone attests, accepting the risk with an interim measure.
         self.r.obligation(fix, self.day(-14) + 900, f"{row.ident}-continued-use", "Decide whether the incident investigation assistant stays in use until its analysts are trained",
-                          "review", row.law, row.role, self.day(-12), **{"ocl.obligation.due_basis": f"{PROFILE}#nc-continued-use", "ocl.obligation.owner": "soc-lead"})
-        self.r.action(fix, self.day(-13), f"{row.ident}-continued-use", "review", SOC_LEAD,
-                      **{"ocl.action.result": "confirmed"} | evidence("literacy/continued-use-decision", {
+                          "attest", row.law, row.role, self.day(-12), **{"ocl.obligation.due_basis": f"{PROFILE}#nc-continued-use", "ocl.obligation.owner": "soc-lead"})
+        self.r.action(fix, self.day(-13), f"{row.ident}-continued-use", "attest", SOC_LEAD,
+                      **{"ocl.action.result": "risk_accepted"} | evidence("literacy/continued-use-decision", {
                           "kind": "decision", "decision": "The incident investigation assistant stays in use.",
                           "interim_measure": "A senior analyst reviews every finding of the assistant before it is acted on, until the analysts complete the new module."}))
 

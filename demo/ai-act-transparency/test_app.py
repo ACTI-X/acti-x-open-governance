@@ -65,7 +65,7 @@ class ScenarioTest(unittest.TestCase):
         # publishes no deep fakes; 4: 3; and two assessments again after remediation. 50(3) applies to
         # no module.
         self.assertEqual(len(determines), 12)
-        bases = {"minor_deviation", "deficiency", "parameter_undefined"}
+        bases = {"minor_deviation", "deficiency", "insufficient_information"}
         for span in determines:
             finding = span.attributes["ocl.assessment.finding"]
             self.assertIn(finding, {"satisfied", "other_than_satisfied"})
@@ -130,7 +130,26 @@ class ScenarioTest(unittest.TestCase):
     def test_the_nc_asks_whether_the_system_stays_in_use(self) -> None:
         decided = [s for s in self.spans if s.attributes.get("ocl.obligation.id") == "ai-act-4-continued-use" and s.attributes["ocl.span.kind"] == "action"]
         self.assertEqual(len(decided), 1)
-        self.assertEqual(decided[0].attributes["ocl.action.result"], "confirmed")
+        # Staying in use with the gap open is an accepted risk, attested by someone (OCL `attest`).
+        self.assertEqual(decided[0].attributes["ocl.action.kind"], "attest")
+        self.assertEqual(decided[0].attributes["ocl.action.result"], "risk_accepted")
+
+    def test_every_record_passes_the_ocl_schema(self) -> None:
+        """The OCL JSON Schema, when a copy is at hand (OCL_SCHEMA): every span in its logical form."""
+        import os
+        path = os.environ.get("OCL_SCHEMA")
+        if not path:
+            self.skipTest("OCL_SCHEMA not set: the schema is published at opengov.permguard.com")
+        import jsonschema
+        validator = jsonschema.Draft202012Validator(json.load(open(path)), format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER)
+        for span in self.spans:
+            record = {
+                "resource": dict(span.resource.attributes),
+                "name": span.name,
+                "status_code": span.status.status_code.name,
+                "attributes": {k: list(v) if isinstance(v, tuple) else v for k, v in span.attributes.items()},
+            }
+            self.assertEqual([e.message for e in validator.iter_errors(record)], [], span.name)
 
     def test_metrics_the_profile_names_travel_as_attributes(self) -> None:
         carried = [s for s in self.spans if "actix.metric.id" in s.attributes]

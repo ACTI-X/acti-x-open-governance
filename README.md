@@ -13,7 +13,7 @@ This repository holds the ACTI-X profiles of [Open Governance](https://opengov.p
 Both decide no law.
 An ACTI-X profile does: which law applies, which events open which obligations, which deadlines, who must assess and review, which evidence and metrics are kept.
 
-Open Compliance Lineage does not detect violations; it shows them.
+Open Compliance Lineage does not judge compliance; it shows what was recorded.
 Every obligation's state is derived from the records, so a missed deadline or an obligation nobody acted on is visible at once, with its full trail.
 The conformity assessment stays with the organisation, or with the notified body where the law requires one; the records make its trail verifiable.
 
@@ -23,7 +23,7 @@ The conformity assessment stays with the organisation, or with the notified body
 | -------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | Core     | how a case, an obligation, an action and its evidence are recorded, on standard OpenTelemetry; law-agnostic | [opengov.permguard.com](https://opengov.permguard.com/) |
 | Profiles | which law applies, which events trigger which obligations, which deadlines, who must assess and review      | [`profiles/`](profiles/)                                |
-| Tools    | anything that reads OpenTelemetry: a compliance viewer, a SIEM, an ACTI-X module                            | [`demo/`](demo/) produces for them                      |
+| Tools    | any OpenTelemetry backend stores the records; a compliance viewer that knows OCL derives their states       | [`demo/`](demo/) produces for them                      |
 
 The core stays neutral, so other initiatives, authorities or sector bodies can write their own profiles on the same foundation, and every profile's records stay readable by the same tools.
 
