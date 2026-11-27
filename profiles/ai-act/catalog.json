@@ -1,0 +1,167 @@
+{
+  "default_language": "en",
+  "id": "acti-x/ai-act",
+  "laws": {
+    "eu-ai-act": {
+      "jurisdiction": "eu",
+      "name": {
+        "en": "AI Act",
+        "it": "AI Act"
+      },
+      "provisions": {
+        "4.1": {
+          "applies_from": "2025-02-02T00:00:00Z",
+          "citation": {
+            "en": "4"
+          },
+          "title": {
+            "en": "AI literacy",
+            "it": "Alfabetizzazione in materia di IA"
+          }
+        },
+        "50.1": {
+          "applies_from": "2026-08-02T00:00:00Z",
+          "citation": {
+            "en": "50(1)"
+          },
+          "title": {
+            "en": "Inform people that they are interacting with an AI system",
+            "it": "Informare le persone che stanno interagendo con un sistema di IA"
+          }
+        },
+        "50.2": {
+          "applies_from": "2026-08-02T00:00:00Z",
+          "citation": {
+            "en": "50(2)"
+          },
+          "title": {
+            "en": "Mark synthetic outputs as machine-readable and detectable",
+            "it": "Marcare gli output sintetici in formato leggibile da una macchina e rilevabile"
+          }
+        },
+        "50.3": {
+          "applies_from": "2026-08-02T00:00:00Z",
+          "citation": {
+            "en": "50(3)"
+          },
+          "title": {
+            "en": "Inform people exposed to emotion recognition or biometric categorisation",
+            "it": "Informare le persone esposte a riconoscimento delle emozioni o categorizzazione biometrica"
+          }
+        },
+        "50.4": {
+          "applies_from": "2026-08-02T00:00:00Z",
+          "citation": {
+            "en": "50(4)"
+          },
+          "title": {
+            "en": "Disclose deep fakes and AI-generated text published on matters of public interest",
+            "it": "Rendere noti i deep fake e i testi generati dall'IA pubblicati su questioni di interesse pubblico"
+          }
+        },
+        "50.5": {
+          "applies_from": "2026-08-02T00:00:00Z",
+          "citation": {
+            "en": "50(5)"
+          },
+          "title": {
+            "en": "Clear, distinguishable and accessible information, at the latest at the first interaction",
+            "it": "Informazioni chiare, distinguibili e accessibili, al più tardi alla prima interazione"
+          }
+        }
+      },
+      "title": {
+        "en": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence",
+        "it": "Regolamento (UE) 2024/1689 che stabilisce regole armonizzate sull'intelligenza artificiale"
+      },
+      "uri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "version": "2026-07-27"
+    },
+    "std:acti-x-ai-act": {
+      "name": {
+        "en": "ACTI-X AI Act profile",
+        "it": "Profilo ACTI-X AI Act"
+      },
+      "provisions": {
+        "4": {
+          "citation": {
+            "en": "4"
+          },
+          "title": {
+            "en": "AI literacy",
+            "it": "Alfabetizzazione in materia di IA"
+          }
+        },
+        "50.1": {
+          "citation": {
+            "en": "50(1)"
+          },
+          "title": {
+            "en": "Transparency: interaction with an AI system",
+            "it": "Trasparenza: interazione con un sistema di IA"
+          }
+        },
+        "50.2": {
+          "citation": {
+            "en": "50(2)"
+          },
+          "title": {
+            "en": "Transparency: marking of synthetic content",
+            "it": "Trasparenza: marcatura dei contenuti sintetici"
+          }
+        },
+        "50.3": {
+          "citation": {
+            "en": "50(3)"
+          },
+          "title": {
+            "en": "Transparency: emotion recognition and biometric categorisation",
+            "it": "Trasparenza: riconoscimento delle emozioni e categorizzazione biometrica"
+          }
+        },
+        "50.4": {
+          "citation": {
+            "en": "50(4)"
+          },
+          "title": {
+            "en": "Transparency: deep fakes and public-interest text",
+            "it": "Trasparenza: deep fake e testi di interesse pubblico"
+          }
+        }
+      },
+      "title": {
+        "en": "ACTI-X profile of Open Compliance Lineage for the EU AI Act: transparency and AI literacy",
+        "it": "Profilo ACTI-X di Open Compliance Lineage per l'AI Act: trasparenza e alfabetizzazione in materia di IA"
+      },
+      "version": "0.1-draft"
+    }
+  },
+  "ocl_catalog": "0.1",
+  "triggers": {
+    "control_assessment": {
+      "name": {
+        "en": "Compliance assessment",
+        "it": "Valutazione di conformità"
+      }
+    },
+    "scheduled_review": {
+      "name": {
+        "en": "Scheduled review",
+        "it": "Riesame pianificato"
+      }
+    },
+    "significant_change": {
+      "name": {
+        "en": "Significant change",
+        "it": "Modifica significativa"
+      }
+    },
+    "weakness_identified": {
+      "name": {
+        "en": "Weakness identified",
+        "it": "Carenza rilevata"
+      }
+    }
+  },
+  "version": "0.1-draft"
+}
