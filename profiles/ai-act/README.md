@@ -110,21 +110,22 @@ A criterion that depends on a parameter with no value is graded `parameter_undef
 
 ## Deadlines
 
-The law sets no deadline for these assessments; the profile proposes these, cited in `ocl.obligation.due_basis`.
-They are drafts, to be agreed before an organisation relies on them.
-An organisation may set its own instead, under `org:<its id>#<rule>`, and the tools count it apart from the profile's.
+The law sets no deadline for these assessments, and the profile sets none either: each organisation sets its own dues and cycles.
+The profile only names the rules a due can come from, so that every due says why it is what it is, in `ocl.obligation.due_basis`.
 
-| `ocl.obligation.due_basis`           | Rule (proposed)                                                                           | Recurrence |
-| ------------------------------------ | ----------------------------------------------------------------------------------------- | ---------- |
-| `std:acti-x-ai-act#scoping`          | decide which paragraphs of Article 50 apply within 14 days                                |            |
-| `std:acti-x-ai-act#assessment`       | assess each obligation within 30 days of the scheduled start                              | `P1Y`      |
-| `std:acti-x-ai-act#remediation-nc`   | remediate an NC within 30 days of the finding                                             |            |
-| `std:acti-x-ai-act#nc-continued-use` | after an NC, decide within 2 days whether the system stays in use until the gap is closed |            |
-| `std:acti-x-ai-act#remediation-md`   | remediate an MD, or a criterion not judged, within 60 days                                |            |
-| `std:acti-x-ai-act#reassessment`     | assess again within 10 days of the remediation's due                                      |            |
-| `std:acti-x-ai-act#monitoring`       | review the monitoring and update the record within 14 days                                | `P3M`      |
-| `std:acti-x-ai-act#change`           | assess the affected obligations again within 30 days of a change                          |            |
+| `ocl.obligation.due_basis`           | The due of                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| `std:acti-x-ai-act#scoping`          | deciding which paragraphs of Article 50 apply                             |
+| `std:acti-x-ai-act#assessment`       | assessing an obligation, from its scheduled start, and its recurrence     |
+| `std:acti-x-ai-act#remediation-nc`   | remediating an NC                                                         |
+| `std:acti-x-ai-act#nc-continued-use` | deciding, after an NC, whether the system stays in use until it is closed |
+| `std:acti-x-ai-act#remediation-md`   | remediating an MD, or a criterion not judged                              |
+| `std:acti-x-ai-act#reassessment`     | assessing again after a remediation                                       |
+| `std:acti-x-ai-act#monitoring`       | reviewing the monitoring and updating the record, and its recurrence      |
+| `std:acti-x-ai-act#change`           | assessing the affected obligations again after a change                   |
 
+An organisation may cite its own rules instead, under `org:<its id>#<rule>`, and the tools count them apart.
+The demo uses illustrative values.
 Every remediation names its owner in `ocl.obligation.owner`, a team or a pseudonymous id.
 Keeping a system in use while an NC is open is an accepted risk: an `attest` action, `ocl.action.result` = `risk_accepted`, by the person who accepts it, with the interim measure as evidence.
 Where the law sets the date, as Article 111(4) does, the due is the law's and carries no `due_basis`.
@@ -170,7 +171,6 @@ Evidence documents are referenced by URI and digest; who may open them, and for 
 ## Open items
 
 - `Art. 50(1) Accessibility` and `Art. 50(2) Robustness` have no C/MD/NC grading yet; until the profile defines one, the assessor grades them by judgement, with method and evidence.
-- The deadlines are proposals.
 - The `actix.metric.*` attributes are a draft extension of OCL.
 
 ## Example
